@@ -1,0 +1,20 @@
+来源与改编说明
+
+原作者：Dr. Thomas Kippenberg
+项目：MintApps Franck-Hertz simulation
+源码网址：https://mintapps.org/html/mint-franckhertz.html
+获取日期：2026-10-31（Asia/Shanghai）
+许可证：GNU GPL version 3，完整文本见 COPYING.txt。
+本实验保留原网页快照 mintapps_original.html；generate.cjs 提取其中 animate() 函数。
+
+改编范围：
+1. 提取原汞单通道分支，将其 4.88 eV 激发损能阈值参数化为 9–14 eV。
+2. 保留原运动、几何边界、随机散射、固定碰撞概率和20%跳过非弹性碰撞规则。
+3. 去掉动画与计时等待；以固定帧数统计每帧平均检出数，替代显示仪表的指数平滑读数。
+4. 将 Math.random 换为固定种子的伪随机数生成器。
+5. 独立扫描每个电压，并批量输出数据。
+
+这是教学简化模型的参数扫描，不是完整氩原子多能级模型，也不代表真实氩原子的能级可变。
+相对电流采用收集电子数/统计帧数，无绝对安培标定。
+数据及图表均为本地仿真所得，不包含实物测量。
+

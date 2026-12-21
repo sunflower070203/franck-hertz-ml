@@ -1,0 +1,52 @@
+{
+  "source_url": "https://mintapps.org/html/mint-franckhertz.html",
+  "retrieved_date": "2026-10-31",
+  "source_sha256": "1b9c4157ea1c735f5d43f8e6ce5ed7c6de4be8d860124dade54878ab024b6c7b",
+  "license": "GPL-3.0",
+  "adaptation": "Original Hg single-channel branch with configurable 9-14 eV loss threshold; not a validated full argon model. Original motion/collision rules retained. Headless detection counts replace display smoothing.",
+  "base_curves": 144,
+  "base_points": 171,
+  "train_curves": 86,
+  "validation_curves": 22,
+  "test_curves": 36,
+  "train_observations": 4128,
+  "test_observations": 2160,
+  "split_seed": 731,
+  "noise_definition": "Independent Gaussian SD = fraction * peak-to-peak range of full base curve; zero added noise still includes Monte Carlo fluctuations.",
+  "baseline": {
+    "peak_type": "troughs",
+    "minimum_separation_v": 6,
+    "training_only_median_bias_v": 0.45122509371555886,
+    "prominence_fraction": 0.12,
+    "smoothing_span_v": 3.5,
+    "selection": "9 candidates evaluated on validation curves only"
+  },
+  "ml": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": null,
+    "max_features": 0.8,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 1902,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "elapsed_analysis_seconds": 20.933844566345215
+}
