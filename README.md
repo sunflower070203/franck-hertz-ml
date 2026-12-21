@@ -8,7 +8,7 @@
 
 171 个采样点、不额外加噪声时，从线性拟合结果中减去训练集上估出的偏差（约 0.451 V），平均绝对误差就从 0.448 V 降到了 0.039 V。同一组曲线上，ExtraTrees 的误差是 0.061 V。
 
-换成 35 个点、10% 噪声，校正前后的误差分别是 1.776 V 和 1.772 V，几乎没变。可以在 [预测记录](predictions.csv) 里找曲线 126 的第一次观测（repeat = 0）。程序从 30 V 直接找到了 52.5 V 的谷，中间漏了一个。减去固定偏差也补不回这个谷。
+换成 35 个点、10% 噪声，校正前后的误差分别是 1.776 V 和 1.772 V，几乎没变。可以在 [预测记录](predictions.csv) 里找这条观测（`curve_id=126, samples=35, noise_fraction=0.1, repeat=0`）。程序从 30 V 直接找到了 52.5 V 的谷，中间漏了一个。这条曲线的设定值是 9.928 V，校正拟合得到 12.227 V，ExtraTrees 得到 9.903 V。
 
 ![不同采样密度和噪声下的平均绝对误差](02_error_comparison.png)
 
@@ -29,3 +29,4 @@ python compare.py
 - [基础曲线](base_curves.csv) 和 [参数表](parameters_and_splits.csv) 按曲线编号对应。训练、验证和测试分别用了 86、22 和 36 条曲线。
 - [observations.npz](observations.npz) 保存训练特征和测试观测。[manifest.json](manifest.json) 记录运行环境、随机种子及拟合参数。
 - 原仿真由 Thomas Kippenberg 编写。改动见 [来源说明](SOURCE_AND_CHANGES.txt)，源码许可见 [GPL v3](COPYING.txt)。
+
